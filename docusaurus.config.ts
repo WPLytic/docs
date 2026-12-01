@@ -64,7 +64,8 @@ const config: Config = {
   ],
 
   themeConfig: {
-    image: 'img/docusaurus-social-card.jpg',
+    // Link previews (og:image, twitter:image) show the WPLytic card, not the Docusaurus template card.
+    image: 'img/wplytic-social-card.png',
     navbar: {
       title: 'WPLytic - WordPress Analytics Plugin Docs',
       logo: {
