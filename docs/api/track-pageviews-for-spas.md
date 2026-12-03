@@ -1,32 +1,34 @@
+---
+description: In a single page application, call WPLY.trackNewPage() when the route changes, or add a script that tracks every URL change.
+---
+
 # Track pageviews for SPAs
 
-After including the tracking snippet in your SPA application, call this function whenever your route changes. Note that you might want to avoid calling this on the initial load, if that triggers a route change (so it doesn't track first pageview twice).
+In a single page application (SPA), the page does not reload when the visitor opens another route. Without extra code, WPLytic keeps recording the session as the entry page, so each session has only one pageview.
+
+After you add the tracking snippet to your SPA, call this function whenever the route changes:
 
 ```javascript
 // Creates a new pageview for this session
 WPLY.trackNewPage();
 ```
 
-**Instructions**
+Do not call it for the first page load. The tracking snippet already records the entry page, so a call on load counts the first pageview twice.
 
-* This is often used when tracking Single Page Applications (SPAs). You normally want to call this when your routes changes, to track a new pageview (otherwise WPLytic will keep recording data as being for the initial entry page, so you will have 1 pageview only per session).
+## Track every URL change automatically
 
+This script calls `WPLY.trackNewPage()` when the URL changes through `history.pushState()`, `history.replaceState()` or the browser's Back and Forward buttons. It does nothing when the URL stays the same.
 
-
-To automatically track pageviews whenever the URL changes:
-
-````html
 ```html
 <script>
     (() => {
         let lastTrackedUrl = window.location.href;
 
-        // Whenever 
-        const trackPageView= () => {
+        // Record a new pageview only when the URL is different from the last tracked one
+        const trackPageView = () => {
             const currentUrl = window.location.href;
             if (currentUrl === lastTrackedUrl) return;
-            
-            // Page changed
+
             WPLY.trackNewPage();
             lastTrackedUrl = currentUrl;
         };
@@ -49,10 +51,7 @@ To automatically track pageviews whenever the URL changes:
     })();
 </script>
 ```
-````
 
+## Apps with a hash router
 
-
-
-
-
+Some apps keep the route after a `#`, for example `/#/pricing`. WPLytic 2.0 added a setting that decides whether the URL fragment (the `#` part) is saved with each URL. Turn it on for a hash router, so each route is saved as its own page.
