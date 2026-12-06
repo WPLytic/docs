@@ -28,3 +28,20 @@
   --ifm-color-primary-lightest: #4fddbf;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+/* Admonitions (note, info, warning...) get an even 1px border in their type
+   color instead of Infima's 5px left accent bar. The icon, uppercase heading
+   and tinted background keep the type readable. */
+.alert {
+  --ifm-alert-border-width: 1px;
+  --ifm-alert-border-left-width: 1px;
+}
+
+/* Below 997px Docusaurus places the search box absolutely at the navbar's
+   right edge. On phones (2rem input) it covered the end of the long site
+   title; keep the title's ellipsis clear of it. Wider screens already fit. */
+@media (max-width: 576px) {
+  .theme-layout-navbar-left {
+    padding-right: 3.5rem;
+  }
+}
