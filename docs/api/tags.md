@@ -1,9 +1,13 @@
+---
+description: "Tag a WPLytic session from JavaScript with WPLY.addTag('your_tag_name') or on click with the data-wply-click-tag attribute, then filter visits by tag."
+---
+
 # Tags
 
 :::info
-Tags can be added by **adding a JavaScript snippet on all pages of your website,** by calling the function`WPLY.addTag('your_tag_name')`.\
+Tags can be added by **adding a JavaScript snippet on all pages of your website,** by calling the function `WPLY.addTag('your_tag_name')`.\
 \
-Tags can also be added by **editing the HTML of your website** and adding the `data-wply-click-tag="your_tag_name" to any HTML element on the page.`
+Tags can also be added by **editing the HTML of your website** and adding the `data-wply-click-tag="your_tag_name"` attribute to any HTML element on the page.
 :::
 
 **Tags** are strings that can be associated with a specific visit/session.\
