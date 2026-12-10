@@ -1,3 +1,7 @@
+---
+description: "Record custom events in WPLytic with WPLY.addEvent(): category and action are required; label, values, item ID and data are optional."
+---
+
 # Events
 
 :::warning

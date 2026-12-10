@@ -1,3 +1,7 @@
+---
+description: "WPLytic tracks every page of the WordPress site it is installed on. Choose which users and pages to track under Tracking settings in wp-admin."
+---
+
 # Tracking Current WordPress Site
 
 :::info

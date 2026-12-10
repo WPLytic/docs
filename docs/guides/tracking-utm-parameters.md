@@ -1,3 +1,7 @@
+---
+description: "WPLytic does not track UTM parameters by default. Save utm_source, utm_medium and utm_campaign as session tags with a short script, then filter by tag."
+---
+
 # Tracking UTM parameters
 
 By default, UTM parameters are not tracked in any way, they are even removed from the saved URL so that the number of unique links stored is reduced.

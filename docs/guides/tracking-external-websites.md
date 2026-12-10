@@ -1,3 +1,7 @@
+---
+description: "Track another website in WPLytic: add the domain in the Domains dashboard, then copy the given script tag into the head section of that site."
+---
+
 # Tracking External Websites
 
 Add a new domain by clicking the + sign in the Domains dashboard:
